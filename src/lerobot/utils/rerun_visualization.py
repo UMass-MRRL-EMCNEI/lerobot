@@ -55,7 +55,8 @@ def init_rerun(
     require_package("rerun-sdk", extra="viz", import_name="rerun")
     import rerun as rr
 
-    log_rerun_data.blueprint = None  # Reset blueprint cache for new session
+    # Reset the blueprint cache for the new session.
+    log_rerun_data.blueprint = None  # type: ignore[attr-defined]
 
     batch_size = os.getenv("RERUN_FLUSH_NUM_BYTES", "8000")
     os.environ["RERUN_FLUSH_NUM_BYTES"] = batch_size
@@ -66,7 +67,7 @@ def init_rerun(
     else:
         rr.spawn(memory_limit=memory_limit)
 
-        def move_to_touchscreen():
+        def move_to_touchscreen() -> None:
             """Spawns rerun on the Mobile AI touchscreen display if it's connected."""
             try:
                 # Check if the touchscreen is connected and abort if disconnected
@@ -119,7 +120,7 @@ def _build_blueprint(observation_paths: set[str], action_paths: set[str], image_
     import rerun.blueprint as rrb
 
     # Specify camera stream order displayed
-    def get_cam_order(path):
+    def get_cam_order(path: str) -> int:
         path_lower = path.lower()
         if "left" in path_lower: return 0
         if "high" in path_lower: return 1
@@ -150,7 +151,7 @@ def _ensure_blueprint(observation_paths: set[str], action_paths: set[str], image
     import rerun as rr
 
     blueprint = _build_blueprint(observation_paths, action_paths, image_paths)
-    log_rerun_data.blueprint = blueprint
+    log_rerun_data.blueprint = blueprint  # type: ignore[attr-defined]
     rr.send_blueprint(blueprint)
 
 
